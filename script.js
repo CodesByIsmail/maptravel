@@ -46,49 +46,45 @@ if(navigator.geolocation) navigator.geolocation.getCurrentPosition(function(posi
     
         map.on('click', function(e){
           console.log(e.latlng)
+          const mapE = e;
           const {lat,lng} = e.latlng;
          const newCoords = [lat, lng]
           console.log(newCoords)
-
-  
-
 
           form.classList.remove('hidden')
 
           form.addEventListener('submit', (e)=>{
             e.preventDefault()
-            if(dateInput.value, tittleInput.value, purposeInput.value, transModeInput.value){
-// console.log(e.latlng)
-              const travel = new Travel([lat,lng], tittleInput.value)
+            if(!dateInput.value || !tittleInput.value || !purposeInput.value || !transModeInput.value) return
+
+          const travel = new Travel(newCoords, tittleInput.value)
               travels.push(travel)
               console.log(travels)
 
-              L.marker(travel.coords).addTo(map)
-              .bindPopup(
-                L.popup({
-                  maxWidth: 400,
-                  minWidth: 100,
-                  autoClose: false,
-                  closeOnClick: false,
-                  className: 'popup'
-                })
-              ).setPopupContent(`${tittleInput.value}`)
-              .openPopup();
+          L.marker(travel.coords).addTo(map)
+                        .bindPopup(
+                          L.popup({
+                            maxWidth: 400,
+                            minWidth: 100,
+                            autoClose: false,
+                            closeOnClick: false,
+                            className: 'popup'
+                          })
+                        ).setPopupContent(`${tittleInput.value}`)
+                        .openPopup();
+                        
+                        form.classList.add('hidden')
 
+                        })
 
-              dateInput.value =''
-              tittleInput.value=''
-               purposeInput.value=''
-               transModeInput.value = ''
-              form.classList.add('hidden')
-            } else return
-  
-          })
+                dateInput.value =''
+                tittleInput.value=''
+                  purposeInput.value=''
+                  transModeInput.value = ''
        
      
         })
 
-      //  L.popup().setLatlng([9.0579633,7.5004305]).setContent('This is the aso rock').openOn(map)
 
 }, function(){
 alert('Unable to get location')
