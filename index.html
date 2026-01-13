@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapTravel</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+
+        <div class="travels">
+            <div class="title">
+                <h1>MapTravel</h1>
+            </div>
+
+            <div class="travels__wrapper">
+                <form action="" class="form hidden">
+                        <div class="form__row">
+                            <label for="date">Tittle:</label>
+                            <input class="location__input" type="text">
+                        </div>
+    
+                        <div class="form__row">
+                            <label for="date">Mode:</label>
+                            <input class="trans__mode__input" type="text">
+                        </div>
+    
+                        <div class="form__row">
+                            <label for="date">Purpose:</label>
+                            <input class="purpose__input" type="text">
+                        </div>
+
+                        <div class="form__row">
+                            <label for="date">Date:</label>
+                            <input class="date__input" type="text">
+                        </div>
+                        <button class="hidden">submit</button>
+                </form>
+            </div>
+        </div>
+
+
+        <div id="map">
+        </div>
+
+    </div>
+</body>
+</html>
+
+
+<!-- # QUARTER OF YEAR PROJECT
+
+## MapTravel
+
+USER STORIES
+
+1. User is able to save where he travelled to recently, add to map, and map has a pop-up with travel description.
+2. User is able to add date of travel, days spent, mode of transportation.
+3. User is able to add New Travel with: Date, days to spend, mode of transportation, Reason of travel
+4. User get notified of their new travel on that day
+5. User should be able to save places he had traveled to, why he had traveled to, days spent
+6. User should be able to add, place he want to explore in the next few days, Zoo, Event. -->
